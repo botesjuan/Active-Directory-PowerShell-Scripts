@@ -8,7 +8,7 @@
 3. AD Groups
 4. Accounts with SPN values kerberoastable from Active Directory.  
 5. High value AD Computers  
-6. User Behavious Activity
+6. User Behaviour Activity  
 7. Current user permissions for all objects ACL  
 8. Password Spray single password against list of usernames.  
 9. LAPS Discovery
@@ -27,8 +27,9 @@
 >Thanks too all for your support by buying me ***coffee***, thanks you so much `\o/`  
   
 ----  
-
-## Potential Weak Targets  
+ 
+## 1. Potential Weak Targets  
+>>>>>>> 1c05240a6d9556c36c1a4da96f2af4bf616a9112
 
 >PowerShell active directory script to Identify accounts targeted by malicious actors that gain internal network access:
 * Enabled accounts  
@@ -47,7 +48,7 @@ Potential-weak-target-accounts.ps1
 
 ----  
 
-## Notable Dormant AD Users  
+## 2. Notable Dormant AD Users  
 
 >PowerShell Script: `GET_ADUsers-Password_last_set_sinceDate1.ps1`  
 
@@ -65,7 +66,7 @@ Potential-weak-target-accounts.ps1
 
 ----  
 
-## Status of AD Group Members  
+## 3. Status of AD Group Members  
 
 >Get the status of group members in group for their last logon, enabled, description, password last set dates:
 
@@ -111,7 +112,7 @@ Write-Output "Export completed: $OutputCSV"
 
 ----  
 
-## Kerberoasting  
+## 4. Kerberoasting  
 
 >PowerShell Script: `get-kerberoastable-user-info.ps1`  
 
@@ -124,7 +125,7 @@ Get-Content C:\temp\KerberoastingVulnerableAccounts.csv
 
 ----  
 
-## High Value Computes  
+## 5. High Value Computes  
 
 >Get list of AD computers where name contain string of possible crown jewels high value targets:  
 
@@ -202,15 +203,15 @@ Write-Host "Report saved to $outputFile"
 
 ----  
 
-## AD Account Activity  
+## 6. AD Account Activity  
 
->PowerShell Script: `AD-account-activity-status.ps1`  
+>PowerShell Script: [AD-account-activity-status.ps1](https://github.com/botesjuan/Active-Directory-PowerShell-Scripts/blob/main/powershell-scripts/AD-account-activity-status.ps1)  
 
 >Providing an input file of user accounts to report on their, LastLogonTimestamp, if Account Enabled, When Password Last Set, If Password is set to Never Expires and value of Description field.  
 
 ----  
 
-## Current user AD permissions on Objects  
+## 7. Current user AD permissions on Objects  
 
 >PowerShell Script: `Get-user-permissions-objects-ACL.ps1`  
 
@@ -220,7 +221,7 @@ Write-Host "Report saved to $outputFile"
 
 ----  
 
-## Password Policy & Spray  
+## 8. Password Policy & Spray  
 
 >AD accounts with weak or old passwords are a security risk to an organization,  
 >as their passwords may not comply to latest domain password policy and has been dormant.  
@@ -251,7 +252,7 @@ nxc -t 1 smb domaincontroller.domain.internal -u userlist.txt -p password --cont
 
 ----  
 
-## LAPS Enumeration  
+## 9. LAPS Enumeration  
 
 >Local Administrator Password Service, Active Directory PowerShell script get values for all computers with LAPS settings:  
 
@@ -286,7 +287,7 @@ ForEach-Object {
 
 ----  
 
-## Workstation Resource Enumeration  
+## 10. Workstation Resource Enumeration  
 
 >Get the memory, cpu and missing security patches for Windows workstation:  
 
@@ -343,7 +344,7 @@ if ($missingUpdates.Count -eq 0) {
 
 ----  
 
-## GpoEdit Permission Abuse  
+## 11. GPO Edit Permission Abuse  
 
 >Determine if you can edit Group Policy with user account that is known or compromised.  
 >If that GPO controls Microsoft Defender real-time protection or is set higher level abuse it to disable antivirus protection.  
@@ -441,7 +442,7 @@ Run the following scritp to set the GPO setting and disable Defender antivirus: 
 
 ----  
 
-## Password Not Required  
+## 12. Password Not Required  
 
 >PowerShell script to get Active Directory user enabled accounts in the domain that have the flag `PasswordNotRequired`  
 
