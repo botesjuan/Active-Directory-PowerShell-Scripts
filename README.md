@@ -29,7 +29,6 @@
 ----  
  
 ## 1. Potential Weak Targets  
->>>>>>> 1c05240a6d9556c36c1a4da96f2af4bf616a9112
 
 >PowerShell active directory script to Identify accounts targeted by malicious actors that gain internal network access:
 * Enabled accounts  
