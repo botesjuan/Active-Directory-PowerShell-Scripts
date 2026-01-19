@@ -35,14 +35,25 @@
 * Account created over 2 years ago  
 * password last set older than 1 year  
 * password never expires flag enabled  
+* passwords in user description field  
 
 >Remediation:  
 * change to use strong complex passwords
 * AD user Account with no recent logon history for last 6 months must be disabled
 * Cleanup by removing all group membership and permissions  
 
+>Get list all domain users and use as input:
+
 ```
+Get-ADUser -Filter * -Properties SamAccountName | Select-Object -ExpandProperty SamAccountName | Out-File -FilePath C:\temp\usernames.txt
+
 Potential-weak-target-accounts.ps1
+```  
+
+>list users with description containing password string  
+
+```powershell
+Get-ADUser -Filter * -Properties Description, SamAccountName, DisplayName | Where-Object {$_.Description -match "pass|pwd|login|cred|password|username|account|secret|key"} | Select-Object SamAccountName, DisplayName, Description | Export-Csv -Path C:\temp\weak-user-description.csv -NoTypeInformation
 ```  
 
 ----  
@@ -229,8 +240,8 @@ Write-Host "Report saved to $outputFile"
 >Get the AD Password Policy:  
 
 ```PowerShell
-# Specify the trusted domain name
-$trustedDomain = "target.int"
+# Get the trusted domain name
+$trustedDomain = [System.Environment]::GetEnvironmentVariable("USERDNSDOMAIN")
 
 # Get password policy details for the trusted domain
 $passwordPolicy = Get-ADDefaultDomainPasswordPolicy -Server $trustedDomain
