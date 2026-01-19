@@ -53,7 +53,9 @@ Potential-weak-target-accounts.ps1
 >list users with description containing password string  
 
 ```powershell
-Get-ADUser -Filter * -Properties Description, SamAccountName, DisplayName | Where-Object {$_.Description -match "pass|pwd|login|cred|password|username|account|secret|key"} | Select-Object SamAccountName, DisplayName, Description | Export-Csv -Path C:\temp\weak-user-description.csv -NoTypeInformation
+$sensitivePatterns = "pass|pwd|login|cred|password|username|account|secret|key|auth|pw|psw|passw|passwd"
+
+Get-ADUser -Filter * -Properties Description, SamAccountName, DisplayName, Enabled, PasswordLastSet | Where-Object {$_.Description -match $sensitivePatterns} | Select-Object @{Name="Username";Expression={$_.SamAccountName}}, @{Name="DisplayName";Expression={$_.DisplayName}}, @{Name="Description";Expression={$_.Description}}, @{Name="Enabled";Expression={$_.Enabled}}, @{Name="PasswordLastSet";Expression={$_.PasswordLastSet}} | Export-Csv -Path C:\temp\sensitive-user-description.csv -NoTypeInformation
 ```  
 
 ----  
